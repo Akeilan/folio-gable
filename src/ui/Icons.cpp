@@ -295,10 +295,10 @@ QIcon toolIcon(const QString& name) {
 }
 
 QPixmap appIconPixmap(int size) {
-    // the suite-style app icon (resources/icons/folio-gable.svg)
+    // the suite-style app icon (resources/icons/bpss-model.svg)
     QPixmap pm(size, size);
     pm.fill(Qt::transparent);
-    QSvgRenderer r(QString(":/icons/folio-gable.svg"));
+    QSvgRenderer r(QString(":/icons/bpss-model.svg"));
     QPainter p(&pm);
     p.setRenderHint(QPainter::Antialiasing);
     r.render(&p, QRectF(0, 0, size, size));

@@ -300,7 +300,7 @@ Ribbon::Ribbon(QWidget* parent) : QWidget(parent) {
     v->setContentsMargins(0, 0, 0, 0);
     v->setSpacing(0);
     tabRow_ = new QWidget;
-    tabRow_->setObjectName("folioTabs");
+    tabRow_->setObjectName("bpssTabs");
     tabRow_->setAttribute(Qt::WA_StyledBackground);
     tabLay_ = new QHBoxLayout(tabRow_);
     tabLay_->setContentsMargins(6, 0, 6, 0);
@@ -325,7 +325,7 @@ Ribbon::Ribbon(QWidget* parent) : QWidget(parent) {
     v->addWidget(tabRow_);
 
     body_ = new QWidget;
-    body_->setObjectName("folioRibbonBody");
+    body_->setObjectName("bpssRibbonBody");
     body_->setAttribute(Qt::WA_StyledBackground);
     auto* bl = new QVBoxLayout(body_);
     bl->setContentsMargins(0, 0, 0, 1);   // leave the 1 px bottom line visible

@@ -384,7 +384,7 @@ static bool exportOBJ(const Model& m, const QString& path, const ExportOptions& 
     if (!f.open(QIODevice::WriteOnly | QIODevice::Text)) { if (err) *err = "Cannot write file."; return false; }
     QString mtlName = QFileInfo(path).completeBaseName() + ".mtl";
     QTextStream ts(&f);
-    ts << "# Exported by Folio Gable\nmtllib " << mtlName << "\n";
+    ts << "# Exported by 3D Modeler\nmtllib " << mtlName << "\n";
     std::map<int, std::vector<const WorldTri*>> byMat;
     for (auto& t : tris) byMat[t.material].push_back(&t);
     int vbase = 1, nbase = 1, tbase = 1;
@@ -569,7 +569,8 @@ static bool exportSTL(const Model& m, const QString& path, const ExportOptions& 
     if (err) *err = open ? QString("warning: %1 open edge%2, the mesh is not watertight").arg(open).arg(open == 1 ? "" : "s") : QString();
     if (opt.binary) {
         QByteArray hdr(80, ' ');
-        memcpy(hdr.data(), "Folio Gable STL export", 22);
+        const char tag[] = "bpss-model STL export";
+        memcpy(hdr.data(), tag, sizeof(tag) - 1);
         f.write(hdr);
         quint32 n = (quint32)tris.size();
         f.write((const char*)&n, 4);
@@ -1338,7 +1339,7 @@ bool exportDAE(const Model& m, const QString& path, const ExportOptions& opt, QS
     QTextStream ts(&f);
     ts << "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
           "<COLLADA xmlns=\"http://www.collada.org/2005/11/COLLADASchema\" version=\"1.4.1\">\n"
-          "<asset><contributor><authoring_tool>Folio Gable</authoring_tool></contributor>"
+          "<asset><contributor><authoring_tool>3D Modeler</authoring_tool></contributor>"
           "<unit meter=\"0.001\" name=\"millimeter\"/><up_axis>Z_UP</up_axis></asset>\n";
     // images
     ts << "<library_images>\n";
@@ -1543,7 +1544,7 @@ static bool exportGLTF(const Model& m, const QString& path, const ExportOptions&
     }
     pad4(bin);
     QJsonObject root;
-    root["asset"] = QJsonObject{{"version", "2.0"}, {"generator", "Folio Gable"}};
+    root["asset"] = QJsonObject{{"version", "2.0"}, {"generator", "bpss-model"}};
     root["scene"] = 0;
     root["scenes"] = QJsonArray{QJsonObject{{"nodes", QJsonArray{0}}}};
     QString name = QFileInfo(path).completeBaseName();
@@ -1680,7 +1681,7 @@ static bool export3MF(const Model& m, const QString& path, QString* err, const s
     ts.setRealNumberPrecision(4);
     ts << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
           "<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\">\n"
-          "  <metadata name=\"Application\">Folio Gable</metadata>\n"
+          "  <metadata name=\"Application\">3D Modeler</metadata>\n"
           "  <resources>\n    <basematerials id=\"1\">\n" << colors << "    </basematerials>\n";
     int objId = 2;
     QString build;

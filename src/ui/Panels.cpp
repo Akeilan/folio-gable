@@ -1409,7 +1409,7 @@ ComponentsPanel::ComponentsPanel(Document* d, QWidget* parent) : QWidget(parent)
     lay->setContentsMargins(0, 0, 0, 0);
     source_ = new QComboBox;
     source_->addItems({"In Model", "Dynamic Samples"});
-    source_->setToolTip("Components in this model, or ready-made dynamic components that come with Folio Gable");
+    source_->setToolTip("Components in this model, or ready-made dynamic components that come with 3D Modeler");
     lay->addWidget(source_);
     showGroups_ = new QCheckBox("Show groups");
     lay->addWidget(showGroups_);

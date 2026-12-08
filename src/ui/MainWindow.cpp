@@ -499,7 +499,7 @@ void MainWindow::buildActions() {
     // Window / Help
     addAct("modelinfo", "Model Info…", QKeySequence(), [this] { modelInfo(); });
     addAct("shortcuts", "Keyboard Shortcuts", QKeySequence("F1"), [this] { shortcutsHelp(); });
-    addAct("about", "About Folio Gable", QKeySequence(), [this] { about(); });
+    addAct("about", "About 3D Modeler", QKeySequence(), [this] { about(); });
     addAct("preferences", "Preferences…", QKeySequence("Ctrl+,"), [this] { preferences(); });
     addAct("divide", "Divide…", QKeySequence(), [this] { divideEdge(); });
     addAct("weld", "Weld Edges", QKeySequence(), [this] { weldEdges(); });
@@ -588,7 +588,7 @@ void MainWindow::buildStatus() {
 
 void MainWindow::updateTitle() {
     QString name = doc_->filePath.isEmpty() ? "Untitled" : QFileInfo(doc_->filePath).fileName();
-    setWindowTitle(QString("%1%2 - Folio Gable").arg(doc_->modified ? "*" : "", name));
+    setWindowTitle(QString("%1%2 - 3D Modeler").arg(doc_->modified ? "*" : "", name));
     if (titleBar_) titleBar_->setTitle(windowTitle());
 }
 
@@ -744,7 +744,7 @@ void MainWindow::dropEvent(QDropEvent* e) {
 
 bool MainWindow::maybeSave() {
     if (!doc_->modified) return true;
-    auto r = QMessageBox::warning(this, "Folio Gable", "Save changes to the model?", QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel);
+    auto r = QMessageBox::warning(this, "3D Modeler", "Save changes to the model?", QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel);
     if (r == QMessageBox::Cancel) return false;
     if (r == QMessageBox::Save) return save();
     return true;
@@ -791,7 +791,7 @@ void MainWindow::open() {
     if (!maybeSave()) return;
     QSettings s;
     QString fn = QFileDialog::getOpenFileName(this, "Open Model", s.value("lastDir", QDir::homePath()).toString(),
-                                              "Folio Gable models (*.gbl);;All supported (*.gbl *.obj *.stl *.dae *.dxf *.3ds *.kmz *.ifc *.gltf *.glb *.3mf);;All files (*)");
+                                              "3D Modeler models (*.gbl);;All supported (*.gbl *.obj *.stl *.dae *.dxf *.3ds *.kmz *.ifc *.gltf *.glb *.3mf);;All files (*)");
     if (fn.isEmpty()) return;
     s.setValue("lastDir", QFileInfo(fn).absolutePath());
     openFile(fn);
@@ -821,7 +821,7 @@ bool MainWindow::saveAs() {
         QFileInfo fi(doc_->filePath);
         start = fi.absolutePath() + "/" + fi.completeBaseName() + ".gbl";
     }
-    QString fn = QFileDialog::getSaveFileName(this, "Save Model", start, "Folio Gable models (*.gbl)");
+    QString fn = QFileDialog::getSaveFileName(this, "Save Model", start, "3D Modeler models (*.gbl)");
     if (fn.isEmpty()) return false;
     if (!fn.endsWith(".gbl", Qt::CaseInsensitive)) fn += ".gbl";
     s.setValue("lastDir", QFileInfo(fn).absolutePath());
@@ -860,7 +860,7 @@ void MainWindow::importFile() {
     QString fn = QFileDialog::getOpenFileName(this, "Import", s.value("lastDir", QDir::homePath()).toString(),
                                               "3D models and pictures (*.obj *.stl *.dae *.dxf *.3ds *.kmz *.ifc *.gltf *.glb *.3mf *.gbl *.png *.jpg *.jpeg *.bmp *.gif *.webp *.tif *.tiff);;"
                                               "Wavefront OBJ (*.obj);;STL (*.stl);;COLLADA (*.dae);;DXF (*.dxf);;3D Studio (*.3ds);;Google Earth (*.kmz);;"
-                                              "IFC building model (*.ifc);;glTF (*.gltf *.glb);;3MF (*.3mf);;Folio Gable (*.gbl);;"
+                                              "IFC building model (*.ifc);;glTF (*.gltf *.glb);;3MF (*.3mf);;3D Modeler (*.gbl);;"
                                               "Pictures (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.tif *.tiff)");
     if (fn.isEmpty()) return;
     s.setValue("lastDir", QFileInfo(fn).absolutePath());
@@ -909,7 +909,7 @@ void MainWindow::importFile() {
     form->addRow("File units:", units);
     form->addRow("", swap);
     form->addRow("", merge);
-    // COLLADA, KMZ (COLLADA inside) and IFC say their own units; a Folio Gable model is in millimetres
+    // COLLADA, KMZ (COLLADA inside) and IFC say their own units; a 3D Modeler model is in millimetres
     if (ext == "dae" || ext == "gbl" || ext == "kmz" || ext == "ifc") { units->setEnabled(false); swap->setEnabled(false); }
     if (ext == "3ds") units->setCurrentIndex(3);   // 3ds Max's default system unit is the inch
     auto* bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
@@ -1062,7 +1062,7 @@ void MainWindow::exportImage() {
     if (QFileInfo(fn).suffix().toLower() == "pdf") {
         // one page, the view fitted inside the margins, landscape when the view is wide
         QPdfWriter pdf(fn);
-        pdf.setCreator("Folio Gable");
+        pdf.setCreator("bpss-model");
         pdf.setTitle(QFileInfo(doc_->filePath.isEmpty() ? QString("Untitled") : doc_->filePath).completeBaseName());
         pdf.setPageSize(QPageSize(QPageSize::A4));
         pdf.setPageOrientation(img.width() >= img.height() ? QPageLayout::Landscape : QPageLayout::Portrait);
@@ -1871,7 +1871,7 @@ void MainWindow::checkRecovery() {
     if (fn.isEmpty()) return;
     QFileInfo fi(fn);
     auto r = QMessageBox::question(this, "Recover Model",
-                                   QString("Folio Gable did not close normally. Recover the model auto-saved at %1?")
+                                   QString("3D Modeler did not close normally. Recover the model auto-saved at %1?")
                                        .arg(fi.lastModified().toString("d MMM yyyy hh:mm")));
     if (r == QMessageBox::Yes) {
         QString err;
@@ -1954,7 +1954,7 @@ void MainWindow::preferences() {
     autosave->setSpecialValueText("Off");
     autosave->setValue(st.value("autosaveMinutes", 5).toInt());
     gf->addRow("Auto-save every:", autosave);
-    auto* sysFrame = new QCheckBox("Use the system title bar instead of the Folio one (after a restart)");
+    auto* sysFrame = new QCheckBox("Use the system title bar instead of the app's own (after a restart)");
     sysFrame->setChecked(st.value("systemTitleBar", false).toBool());
     gf->addRow("Window:", sysFrame);
     auto* ribbonMode = new QComboBox;
@@ -2117,11 +2117,14 @@ void MainWindow::addDetail() {
 
 void MainWindow::about() {
     QMessageBox box(this);
-    box.setWindowTitle("About Folio Gable");
+    box.setWindowTitle("About 3D Modeler");
     box.setIconPixmap(appIconPixmap(96));
-    box.setText("<b>Folio Gable " + QApplication::applicationVersion() + "</b><br>The 3D modeler of the Folio office suite.<br><br>"
+    box.setText("<b>3D Modeler " + QApplication::applicationVersion() + "</b><br>Part of the Basic Productivity Software Suite.<br>"
+                "BPSS contributors. MIT License.<br><br>"
                 "Sticky geometry, inference, push/pull, groups &amp; components, solid tools, "
-                "sections, shadows, scenes and OBJ/STL/DAE/DXF interchange.");
+                "sections, shadows, scenes and OBJ/STL/DAE/DXF interchange.<br><br>"
+                "Built with open-source components; their licenses are listed in "
+                "/usr/share/doc/bpss-model/NOTICE.");
     box.exec();
 }
 
@@ -2212,7 +2215,7 @@ void MainWindow::drawingSheets() {
 
 QString MainWindow::sendEmail(const QString& what) {
     QString name = doc_->filePath.isEmpty() ? QString("Untitled") : QFileInfo(doc_->filePath).completeBaseName();
-    QString dir = QDir::tempPath() + "/folio-share-" + QString::number(QCoreApplication::applicationPid()) + "-" +
+    QString dir = QDir::tempPath() + "/bpss-share-" + QString::number(QCoreApplication::applicationPid()) + "-" +
                   QString::number(QDateTime::currentMSecsSinceEpoch());
     QDir().mkpath(dir);
     QString path;
@@ -2220,16 +2223,16 @@ QString MainWindow::sendEmail(const QString& what) {
         path = dir + "/" + name + ".png";
         double dpr = view_->devicePixelRatioF();
         QImage img = view_->renderImage(std::max(1, (int)std::lround(view_->width() * dpr)), std::max(1, (int)std::lround(view_->height() * dpr)), false);
-        if (!img.save(path)) { QMessageBox::warning(this, "Send in Email", "Folio Gable couldn't make the picture."); return QString(); }
+        if (!img.save(path)) { QMessageBox::warning(this, "Send in Email", "3D Modeler couldn't make the picture."); return QString(); }
     } else {
         path = dir + "/" + name + ".gbl";
         QFile f(path);
         if (!f.open(QIODevice::WriteOnly) || f.write(saveModel(doc_->model, true)) < 0) {
-            QMessageBox::warning(this, "Send in Email", "Folio Gable couldn't make the attachment.");
+            QMessageBox::warning(this, "Send in Email", "3D Modeler couldn't make the attachment.");
             return QString();
         }
     }
-    QString post = QStandardPaths::findExecutable("folio-post");
+    QString post = QStandardPaths::findExecutable("bpss-post");
     if (!post.isEmpty()) QProcess::startDetached(post, {"--attach", path});
 #ifdef Q_OS_WIN
     // a new message in the default mail program, with the file shown in Explorer to drag in
@@ -2239,7 +2242,7 @@ QString MainWindow::sendEmail(const QString& what) {
     else if (!QStandardPaths::findExecutable("xdg-email").isEmpty())
         QProcess::startDetached("xdg-email", {"--subject", name, "--attach", path});
     else {
-        QMessageBox::information(this, "Send in Email", "Sending needs a mail app: install Folio Post.");
+        QMessageBox::information(this, "Send in Email", "Sending needs a mail app: set one up on this computer.");
         return QString();
     }
     statusBar()->showMessage("A new message with " + QFileInfo(path).fileName() + " attached is opening in your mail app.", 5000);
@@ -2247,9 +2250,9 @@ QString MainWindow::sendEmail(const QString& what) {
 }
 
 void MainWindow::notAvailable(const QString& what) {
-    QString why = "Folio Gable can't run SketchUp extensions or Ruby scripts. Its own tools cover drawing, solids, "
+    QString why = "3D Modeler can't run SketchUp extensions or Ruby scripts. Its own tools cover drawing, solids, "
                   "terrain and dynamic components.";
-    QMessageBox::information(this, what, QString("%1 isn't available in Folio Gable.\n\n%2").arg(what, why));
+    QMessageBox::information(this, what, QString("%1 isn't available in 3D Modeler.\n\n%2").arg(what, why));
 }
 
 void MainWindow::showDynamicDialog(bool attributes) {

@@ -1,4 +1,4 @@
-// Folio Gable — the Folio suite ribbon: tabs, captioned groups, large/small buttons,
+// 3D Modeler — the suite ribbon: tabs, captioned groups, large/small buttons,
 // folding groups for narrow windows, display modes and KeyTips.
 #pragma once
 #include <QAction>

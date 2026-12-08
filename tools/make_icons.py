@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the ribbon / Quick Access icons of Folio Gable in the Folio suite style:
+"""Generates the ribbon / Quick Access icons of 3D Modeler in the suite style:
 thin charcoal outlines, white bodies, the app's purple as the accent tint.
 Each icon is drawn once on a 32-unit grid; the "-sm" variant (rendered at 16 px) gets
 doubled stroke widths so lines stay one device pixel wide.

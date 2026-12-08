@@ -1,4 +1,4 @@
-// Folio Gable — Component Options and Component Attributes windows for dynamic components.
+// 3D Modeler — Component Options and Component Attributes windows for dynamic components.
 #pragma once
 #include "ui/Document.h"
 #include <QDialog>

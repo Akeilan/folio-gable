@@ -462,9 +462,9 @@ bool exportIFC(const Model& m, const QString& path, QString* err, const std::vec
     Step s;
     // who made it, units and the 3D context
     int person = s.add("IFCPERSON($,$,'',$,$,$,$,$)");
-    int org = s.add("IFCORGANIZATION($,'Folio',$,$,$)");
+    int org = s.add("IFCORGANIZATION($,'BPSS',$,$,$)");
     int po = s.add(QString("IFCPERSONANDORGANIZATION(#%1,#%2,$)").arg(person).arg(org));
-    int app = s.add(QString("IFCAPPLICATION(#%1,'%2','Folio Gable','FolioGable')").arg(org).arg(GABLE_VERSION));
+    int app = s.add(QString("IFCAPPLICATION(#%1,'%2','3D Modeler','BpssGable')").arg(org).arg(GABLE_VERSION));
     qint64 now = QDateTime::currentSecsSinceEpoch();
     int oh = s.add(QString("IFCOWNERHISTORY(#%1,#%2,$,.ADDED.,$,$,$,%3)").arg(po).arg(app).arg(now));
     QString OH = QString("#%1").arg(oh);
@@ -647,7 +647,7 @@ bool exportIFC(const Model& m, const QString& path, QString* err, const std::vec
         s.add(QString("IFCRELASSOCIATESMATERIAL('%1',%2,$,$,%3,#%4)").arg(ifcGuid(), OH, refs(list)).arg(im));
     }
     QString file = QString("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [CoordinationView_V2.0]'),'2;1');\n"
-                           "FILE_NAME(%1,'%2',(''),(''),'Folio Gable %3','Folio Gable','');\nFILE_SCHEMA(('IFC2X3'));\nENDSEC;\nDATA;\n")
+                           "FILE_NAME(%1,'%2',(''),(''),'3D Modeler %3','3D Modeler','');\nFILE_SCHEMA(('IFC2X3'));\nENDSEC;\nDATA;\n")
                        .arg(stepStr(QFileInfo(path).fileName()), QDateTime::currentDateTime().toString("yyyy-MM-ddTHH:mm:ss"), GABLE_VERSION) +
                    s.body + "ENDSEC;\nEND-ISO-10303-21;\n";
     QSaveFile f(path);

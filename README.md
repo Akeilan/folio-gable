@@ -1,15 +1,15 @@
-# Folio Gable
+# 3D Modeler
 
-The 3D modeler of the Folio office suite (with Folio Page, Folio Sheet, Folio Show, Folio Post and Folio Draw — together Folio Studio), written from scratch in C++17, Qt 6 and OpenGL 3.3 for Zorin OS / Ubuntu.
-It models the way SketchUp does — sticky geometry, automatic faces, inference, push/pull, the same default keyboard shortcuts — inside the suite's window: a purple title bar with the Quick Access Toolbar and command search (Alt+Q), a ribbon with KeyTips (tap Alt), and the File view for templates, recent models, export and options.
+A 3D modeler for Zorin OS and Linux Mint, part of the Basic Productivity Software Suite (BPSS), written from scratch in C++17, Qt 6 and OpenGL 3.3. The package and command are `bpss-model`.
+SketchUp-style modeling — sticky geometry, automatic faces, inference, push/pull, the familiar default keyboard shortcuts — inside the suite's window: a purple title bar with the Quick Access Toolbar and command search (Alt+Q), a ribbon with KeyTips (tap Alt), and the File view for templates, recent models, export and options.
 
 ## Install
 
 ```
-sudo apt install ./folio-gable_2.10.1_amd64.deb
+sudo apt install ./bpss-model_2.11.0_amd64.deb
 ```
 
-Runs on Zorin OS 17 (Ubuntu 22.04) and Zorin OS 18 (Ubuntu 24.04). Launch from the app menu or `folio-gable model.gbl`.
+Runs on Zorin OS 17 (Ubuntu 22.04) and Zorin OS 18 (Ubuntu 24.04). Launch from the app menu or `bpss-model model.gbl`.
 
 ## What's new in 2.10.1
 
@@ -17,7 +17,7 @@ Runs on Zorin OS 17 (Ubuntu 22.04) and Zorin OS 18 (Ubuntu 24.04). Launch from t
 
 ## What's new in 2.10
 
-- Builds and runs on Windows as part of Folio Studio's MSI: light or dark follows Windows' setting, and Send in Email opens the default mail program with the file shown in Explorer.
+- Builds and runs on Windows as part of Basic Productivity Software Suite's MSI: light or dark follows Windows' setting, and Send in Email opens the default mail program with the file shown in Explorer.
 
 ## What's new in 2.9
 
@@ -39,14 +39,14 @@ Runs on Zorin OS 17 (Ubuntu 22.04) and Zorin OS 18 (Ubuntu 24.04). Launch from t
 
 ## What's new in 2.6
 
-- **Drawing sheets** (File › Export › Drawing sheets, the Send to LayOut command): put scenes on paper (A4 to A0, Letter, Tabloid, Arch C/D) as views, at a scale such as 1:50 for scenes in parallel projection; add dimensions that measure the model at the view's scale, labels with leaders and a title block (project, drawing, drawn by, date, scale, sheet). Several sheets per model, kept in the .gbl file; print them or save one PDF.
+- **Drawing sheets** (File › Export › Drawing sheets): put scenes on paper (A4 to A0, Letter, Tabloid, Arch C/D) as views, at a scale such as 1:50 for scenes in parallel projection; add dimensions that measure the model at the view's scale, labels with leaders and a title block (project, drawing, drawn by, date, scale, sheet). Several sheets per model, kept in the .gbl file; print them or save one PDF.
 - **Import 3D Studio (.3ds), Google Earth (.kmz) and IFC (.ifc)**: 3DS meshes come in as groups with their materials; a KMZ's models at their places (metres east and north of the first); an IFC's building parts as groups named after them on a tag per IFC class (IfcWall, IfcSlab, ...), with their colours and units. Openings cut into walls are not cut out yet, and spaces start hidden.
-- **Send in email** (File › Export): a new message in Folio Post (or the desktop's mail app) with the model, or a picture of the view, attached.
+- **Send in email** (File › Export): a new message in the desktop's mail app with the model, or a picture of the view, attached.
 - Dark or coloured desktop themes no longer show through in light mode: Gable keeps its own palette and widget style.
 
 ## What's new in 2.3
 
-- **Copy View as Picture** (Home › Clipboard, Ctrl+Shift+C, 2.3.1): the view goes to the clipboard as a picture, to paste into Folio Draw, Folio Sheet or other programs.
+- **Copy View as Picture** (Home › Clipboard, Ctrl+Shift+C, 2.3.1): the view goes to the clipboard as a picture, to paste into Paint, Spreadsheet or other programs.
 
 - **Materials panel › Edit**: change a material's name, colour, opacity, texture picture (load, remove, save) and tile size right in the panel, with the picture's proportions kept unless unlocked; Reset takes the texture's average colour. Each change is one undo step (a slider drag included).
 - **Material collections**: ⋯ › Export materials in model / Save current material write a `.gmat` collection; Import collection adds it to the list beside Colors and Textures, and picking from it adds the material to the model.
@@ -65,19 +65,19 @@ Large models (100,000+ faces, such as an imported house or a terrain) stay respo
 - Undo and redo copy the model once instead of twice; Select All on 300,000 entities is instant.
 - Edges and profiles draw in one pass.
 
-`folio-gable --bench` builds three 100,000-face models and prints the timings.
+`bpss-model --bench` builds three 100,000-face models and prints the timings.
 
 Texture positioning: right-click a textured face › Texture › Position shows pins on the face — drag the red pin to move the texture, green to rotate and scale it, blue to scale and shear it (dragging elsewhere on the texture also moves it); Enter or a click away finishes, Esc cancels. The same menu resets the position, rotates by 90°/180°/270°, flips, and turns on Projected: a projected texture sampled with the Paint Bucket (Alt) paints onto other faces unchanged, so it runs across terrain or sloped faces as one picture. Textures now move with faces that are moved, rotated or scaled as a whole.
 
 ## What's new in 2.0
 
-- Folio suite window: purple title bar with Save/Undo/Redo and command search, ribbon tabs (Home, Draw, Modify, Construct, Solids, Terrain, Camera, View, Help, and Group Editing while a group is open), KeyTips, File view with templates, recent models with thumbnails, Info, Export and Options; new suite-style icon set.
+- Suite window: purple title bar with Save/Undo/Redo and command search, ribbon tabs (Home, Draw, Modify, Construct, Solids, Terrain, Camera, View, Help, and Group Editing while a group is open), KeyTips, File view with templates, recent models with thumbnails, Info, Export and Options; new suite-style icon set.
 - Solid tools now handle solids that share faces (boxes on the same ground, touching walls).
 - Follow Me picks small profiles reliably and runs closed paths the right way; Push/Pull no longer snaps to the face it is pushing; Intersection inference; Ctrl draws rectangles from the centre.
 - Pictures can be imported as images or textures (or dropped on the window); the view exports to PDF; sections can make a group from the slice.
 - Entity Info edits edge length and group position and size; Reset Scale and Zoom Selection in the context menu.
 
-## Keyboard (SketchUp defaults)
+## Keyboard (SketchUp-style defaults)
 
 | Key | Tool | Key | Tool |
 |---|---|---|---|
@@ -116,4 +116,4 @@ sudo apt install qt6-base-dev libqt6opengl6-dev libqt6svg6-dev libgl1-mesa-dev l
 ./packaging/build-deb.sh          # builds, runs the geometry tests, writes gable_<ver>_amd64.deb
 ```
 
-`folio-gable --audit` drives the whole program with synthesized mouse and keyboard input (every tool, command, context-menu entry, ribbon button and File page) and validates the model after each step. `tools/make_icons.py` regenerates the ribbon icons.
+`bpss-model --audit` drives the whole program with synthesized mouse and keyboard input (every tool, command, context-menu entry, ribbon button and File page) and validates the model after each step. `tools/make_icons.py` regenerates the ribbon icons.

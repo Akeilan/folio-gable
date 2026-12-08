@@ -1,4 +1,4 @@
-// Folio Gable — dynamic components.
+// 3D Modeler — dynamic components.
 #include "core/Dynamic.h"
 #include "core/Geometry.h"
 #include <QColor>

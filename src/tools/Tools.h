@@ -1,4 +1,4 @@
-// Folio Gable — all interactive tools.
+// 3D Modeler — all interactive tools.
 #pragma once
 #include "tools/Tool.h"
 #include "core/Geometry.h"

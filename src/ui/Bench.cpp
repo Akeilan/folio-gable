@@ -1,4 +1,4 @@
-// Folio Gable — large-model benchmark (folio-gable --bench).
+// 3D Modeler — large-model benchmark (bpss-model --bench).
 // Builds three 100,000-face models (terrain, loose boxes, instanced components) and times what a
 // person feels: opening and saving, frames while orbiting, hovering with Select and Line, an edit
 // (push/pull), undo and redo, and Select All. Prints one line per measurement; with --bench-check
@@ -252,7 +252,7 @@ private:
         d->clearSelection();
         settle();
 
-        QString path = QDir::tempPath() + "/folio-gable-bench.gbl";
+        QString path = QDir::tempPath() + "/bpss-model-bench.gbl";
         QString err;
         report(name, "save", timeIt([&] { d->save(path, &err); }), 0);
         report(name, "open", timeIt([&] { d->load(path, &err); settle(); }), 0);
@@ -276,7 +276,7 @@ private:
 int Bencher::run() {
     w->resize(1280, 860);
     settle();
-    std::printf("Folio Gable benchmark  (viewport %d x %d)\n", v->width(), v->height());
+    std::printf("3D Modeler benchmark  (viewport %d x %d)\n", v->width(), v->height());
     QString only = qEnvironmentVariable("BENCH_ONLY");
     if (only.isEmpty() || only == "terrain") scene("terrain", &Bencher::terrain);
     if (only.isEmpty() || only == "boxes") scene("boxes", &Bencher::boxes);

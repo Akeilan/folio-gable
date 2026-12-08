@@ -1,4 +1,4 @@
-// Folio Gable — Texture ▸ Position.
+// 3D Modeler — Texture ▸ Position.
 #include "core/Geometry.h"
 #include "tools/Tools.h"
 #include "view/Viewport.h"

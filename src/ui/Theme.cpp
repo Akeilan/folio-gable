@@ -36,7 +36,7 @@ QToolTip { background: #2b2b2b; color: #f0f0f0; border: 1px solid #555555; }
 QToolButton[ribbonBtn="true"]:disabled { color: #6e6e6e; }
 QFrame#ribbonPopup { border-color: #555555; }
 QLabel[keytip="true"] { background: #f0f0f0; color: #1f1f1f; border-color: #ffffff; }
-#folioBackstage { background: #1f1f1f; }
+#bpssBackstage { background: #1f1f1f; }
 #bsBody, #bsBody > QWidget, QScrollArea#bsScroll, QScrollArea#bsScroll > QWidget > QWidget { background: #1f1f1f; }
 QLabel[bsTitle="true"], QLabel[bsSub="true"], QLabel[bsCard="true"] { color: #f0f0f0; }
 QLabel[dim="true"] { color: #a0a0a0; }
@@ -72,35 +72,35 @@ QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover { backgro
 
 static QString styleSheet() {
     QString s = R"QSS(
-/* ---------- Folio suite chrome (Gable: purple) ---------- */
+/* ---------- Suite chrome (3D Modeler: purple) ---------- */
 QMainWindow { background: @ribbon_bg; }
 QToolTip { background: #ffffff; color: #262626; border: 1px solid #b8b8b8; padding: 4px 6px; }
 
 /* title bar */
-#folioTitleBar { background: @accent; }
-#folioTitleBar QLabel#folioTitle { color: #ffffff; font-size: 9pt; }
-#folioTitleBar QToolButton { background: transparent; border: none; color: #ffffff; padding: 0 4px;
+#bpssTitleBar { background: @accent; }
+#bpssTitleBar QLabel#bpssTitle { color: #ffffff; font-size: 9pt; }
+#bpssTitleBar QToolButton { background: transparent; border: none; color: #ffffff; padding: 0 4px;
   min-height: 30px; min-width: 30px; }
-#folioTitleBar QToolButton:hover { background: rgba(255,255,255,0.15); }
-#folioTitleBar QToolButton:pressed { background: rgba(255,255,255,0.25); }
-#folioTitleBar QToolButton#closeButton:hover { background: #e81123; }
-#folioTitleBar QToolButton:disabled { color: rgba(255,255,255,0.45); }
-#folioTitleBar QToolButton::menu-indicator { image: none; width: 0; }
-QLineEdit#folioSearch { background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);
+#bpssTitleBar QToolButton:hover { background: rgba(255,255,255,0.15); }
+#bpssTitleBar QToolButton:pressed { background: rgba(255,255,255,0.25); }
+#bpssTitleBar QToolButton#closeButton:hover { background: #e81123; }
+#bpssTitleBar QToolButton:disabled { color: rgba(255,255,255,0.45); }
+#bpssTitleBar QToolButton::menu-indicator { image: none; width: 0; }
+QLineEdit#bpssSearch { background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);
   border-radius: 4px; min-height: 24px; padding: 0 8px; selection-background-color: @accent_dark; }
-QLineEdit#folioSearch:focus { background: #ffffff; color: #222222; }
+QLineEdit#bpssSearch:focus { background: #ffffff; color: #222222; }
 
 /* ribbon tabs */
-#folioTabs { background: @ribbon_bg; }
-#folioTabs QToolButton { background: transparent; border: none; border-bottom: 3px solid transparent;
+#bpssTabs { background: @ribbon_bg; }
+#bpssTabs QToolButton { background: transparent; border: none; border-bottom: 3px solid transparent;
   color: @ribbon_fg; padding: 6px 10px 4px 10px; font-size: 9.5pt; }
-#folioTabs QToolButton:hover { background: @hover_bg; }
-#folioTabs QToolButton[active="true"] { border-bottom: 3px solid @accent_line; color: @accent_text; font-weight: bold; }
-#folioTabs QToolButton[contextual="true"] { color: #8a4a00; }
-#folioTabs QToolButton#ribbonOptions { border: none; padding: 2px 6px; }
+#bpssTabs QToolButton:hover { background: @hover_bg; }
+#bpssTabs QToolButton[active="true"] { border-bottom: 3px solid @accent_line; color: @accent_text; font-weight: bold; }
+#bpssTabs QToolButton[contextual="true"] { color: #8a4a00; }
+#bpssTabs QToolButton#ribbonOptions { border: none; padding: 2px 6px; }
 
 /* ribbon body */
-#folioRibbonBody { background: @ribbon_bg; border-bottom: 1px solid @ribbon_line; }
+#bpssRibbonBody { background: @ribbon_bg; border-bottom: 1px solid @ribbon_line; }
 QWidget[ribbonPage="true"] { background: @ribbon_bg; }
 QLabel[caption="true"] { color: @caption_fg; font-size: 7.5pt; }
 QFrame[ribbonSep="true"] { background: @ribbon_line; min-width: 1px; max-width: 1px; margin: 6px 2px 6px 2px; }
@@ -123,7 +123,7 @@ QLabel[keytip="true"] { background: #3a3a3a; color: #ffffff; font-weight: bold; 
   padding: 0 4px; border: 1px solid #222222; border-radius: 2px; }
 
 /* backstage */
-#folioBackstage { background: #ffffff; }
+#bpssBackstage { background: #ffffff; }
 #bsNav { background: @accent; }
 #bsNav QPushButton { background: transparent; color: #ffffff; border: none; text-align: left;
   padding: 9px 22px; font-size: 10pt; }
@@ -157,7 +157,7 @@ QStatusBar::item { border: none; }
 QStatusBar QLineEdit { background: #ffffff; border: 1px solid #c6c6c6; border-radius: 2px; min-height: 18px; padding: 0 4px; }
 QStatusBar QLineEdit:focus { border-color: @accent; }
 
-/* scene tabs: like the sheet tabs of Folio Sheet */
+/* scene tabs: like the sheet tabs of Spreadsheet */
 QTabBar#sceneTabs { background: #f3f3f3; }
 QTabBar#sceneTabs::tab { background: transparent; border: none; border-right: 1px solid #d0d0d0; padding: 3px 14px;
   color: #333333; min-height: 18px; }
@@ -278,7 +278,7 @@ static int gnomeScheme() {
 }
 
 bool systemPrefersDark() {
-    QString env = qEnvironmentVariable("FOLIO_THEME").trimmed().toLower();
+    QString env = qEnvironmentVariable("BPSS_THEME").trimmed().toLower();
     if (env == "dark" || env == "black") return true;
     if (env == "light" || env == "colorful" || env == "white") return false;
     int w = windowsScheme();
@@ -377,7 +377,7 @@ class Follower : public QObject {
 public:
     explicit Follower(QObject* parent) : QObject(parent) {}
     void start() {
-        if (!qEnvironmentVariableIsEmpty("FOLIO_THEME")) return;
+        if (!qEnvironmentVariableIsEmpty("BPSS_THEME")) return;
 #ifdef GABLE_HAVE_DBUS
         QDBusConnection::sessionBus().connect("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
                                               "org.freedesktop.portal.Settings", "SettingChanged", this,
@@ -408,7 +408,7 @@ public slots:
 
 void install(QApplication& app) {
     QFont f = app.font();
-    // Gable chooses its interface font itself, as Folio Sheet does: Segoe UI, else the Carlito the
+    // Gable chooses its interface font itself, as Spreadsheet does: Segoe UI, else the Carlito the
     // package depends on. Left to the desktop it came out as Noto Sans on one computer (taller
     // lines, a 17 px ribbon text line) and DejaVu Sans on another (G7-31).
     f.setFamilies({"Segoe UI", "Carlito", "DejaVu Sans"});
@@ -529,7 +529,7 @@ public:
         for (int px : {16, 20, 24, 32, 48}) if (large_ || px <= 24) l << QSize(px, px);
         return l;
     }
-    QString key() const override { return "folio-themed"; }
+    QString key() const override { return "bpss-themed"; }
 private:
     QPixmap pixmapAt(const QSize& size, QIcon::Mode mode, QIcon::State, qreal dpr) {
         int px = std::max(8, std::min(size.width(), size.height()));

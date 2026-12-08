@@ -16,7 +16,7 @@
 namespace gable {
 
 static QIcon glyph(int kind) {
-    // 0 minimise, 1 maximise, 2 restore, 3 close — thin white strokes like the other Folio apps
+    // 0 minimise, 1 maximise, 2 restore, 3 close — thin white strokes like the other suite apps
     QIcon ic;
     for (qreal dpr : {1.0, 2.0}) {
         QPixmap pm(QSize(10, 10) * dpr);
@@ -44,7 +44,7 @@ static QIcon glyph(int kind) {
 }
 
 TitleBar::TitleBar(QWidget* window) : QWidget(window), win_(window) {
-    setObjectName("folioTitleBar");
+    setObjectName("bpssTitleBar");
     setAttribute(Qt::WA_StyledBackground);
     setFixedHeight(40);   // suite spec: title bar 40 px
     auto* h = new QHBoxLayout(this);
@@ -65,7 +65,7 @@ TitleBar::TitleBar(QWidget* window) : QWidget(window), win_(window) {
     h->addWidget(qatMenu_);
     h->addStretch(1);
     search_ = new QLineEdit;
-    search_->setObjectName("folioSearch");
+    search_->setObjectName("bpssSearch");
     search_->setPlaceholderText("Search (Alt+Q)");
     search_->setFixedWidth(240);
     search_->setClearButtonEnabled(true);
@@ -94,7 +94,7 @@ TitleBar::TitleBar(QWidget* window) : QWidget(window), win_(window) {
     });
     connect(close_, &QToolButton::clicked, win_, &QWidget::close);
     title_ = new QLabel(this);
-    title_->setObjectName("folioTitle");
+    title_->setObjectName("bpssTitle");
     title_->setAlignment(Qt::AlignCenter);
     title_->setAttribute(Qt::WA_TransparentForMouseEvents);
 

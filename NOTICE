@@ -1,0 +1,13 @@
+3D Modeler (bpss-model), part of the Basic Productivity Software Suite
+Copyright (c) 2026 BPSS contributors. MIT License; see LICENSE.
+
+Third-party material shipped in the package
+-------------------------------------------
+None. The program, its geometry kernel, file importers and exporters, and every icon
+(tools/make_icons.py) are original work.
+
+Used at run time, installed by the system (not shipped)
+-------------------------------------------------------
+- Qt 6 (Core, Gui, Widgets, OpenGL, PrintSupport, Svg, Xml, DBus): LGPL-3.0, dynamically linked.
+- OpenGL, GLU (SGI Free Software License B), zlib (zlib licence), the C and C++ runtimes.
+- Carlito font (SIL Open Font License 1.1), a metric-compatible stand-in for a common office font.

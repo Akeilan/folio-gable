@@ -1,4 +1,4 @@
-// Folio Gable — Solid Inspector.
+// 3D Modeler — Solid Inspector.
 #include "core/Geometry.h"
 #include "tools/Tools.h"
 #include "view/Viewport.h"

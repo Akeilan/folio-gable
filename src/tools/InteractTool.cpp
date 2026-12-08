@@ -1,4 +1,4 @@
-// Folio Gable — the Interact tool for dynamic components.
+// 3D Modeler — the Interact tool for dynamic components.
 #include "core/Dynamic.h"
 #include "tools/Tools.h"
 #include "view/Viewport.h"

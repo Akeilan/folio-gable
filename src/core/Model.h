@@ -1,4 +1,4 @@
-// Folio Gable — model data structures.
+// 3D Modeler — model data structures.
 #pragma once
 #include "core/Sheets.h"
 #include "math/Vec.h"

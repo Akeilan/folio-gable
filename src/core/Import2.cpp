@@ -1,4 +1,4 @@
-// Folio Gable — more import formats (G2-04): 3D Studio (.3ds), Google Earth (.kmz) and IFC (.ifc).
+// 3D Modeler — more import formats (G2-04): 3D Studio (.3ds), Google Earth (.kmz) and IFC (.ifc).
 // All read here, from the formats' published structure; no outside libraries besides zlib for the
 // zip inside a .kmz.
 #include "core/FileFormats.h"
@@ -1055,7 +1055,7 @@ public:
         if (!products) {
             QString why;
             for (auto& [t, c] : unknown) why += QString("\n  %1 (%2)").arg(t).arg(c);
-            if (err) *err = "No building parts with shapes Folio Gable can read were found in the IFC file." + (why.isEmpty() ? QString() : "\nShapes not read:" + why);
+            if (err) *err = "No building parts with shapes 3D Modeler can read were found in the IFC file." + (why.isEmpty() ? QString() : "\nShapes not read:" + why);
             return false;
         }
         if (cutCount) notes << QString("%1 openings for doors and windows cut into the walls.").arg(cutCount);

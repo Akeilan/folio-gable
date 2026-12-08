@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=3D Modeler
+GenericName=3D Modeler
+Comment=Part of the Basic Productivity Software Suite
+Exec=bpss-model %f
+Icon=bpss-model
+Terminal=false
+Categories=Graphics;3DGraphics;Engineering;Qt;
+MimeType=application/x-bpss-model;
+Keywords=3D;CAD;model;sketch;architecture;push;pull;
+StartupWMClass=bpss-model

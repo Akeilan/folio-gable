@@ -1,4 +1,4 @@
-// Folio Gable — geometry engine: sticky edges, automatic face finding, push/pull, etc.
+// 3D Modeler — geometry engine: sticky edges, automatic face finding, push/pull, etc.
 #pragma once
 #include <string>
 #include "core/Model.h"

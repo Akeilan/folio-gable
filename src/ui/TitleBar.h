@@ -1,5 +1,5 @@
-// Folio Gable — the suite title bar: Quick Access Toolbar, document title, command search
-// and the window buttons (the window draws its own frame, like the other Folio apps).
+// 3D Modeler — the suite title bar: Quick Access Toolbar, document title, command search
+// and the window buttons (the window draws its own frame, like the other suite apps).
 #pragma once
 #include <QAction>
 #include <QLabel>

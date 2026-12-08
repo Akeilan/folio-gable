@@ -28,8 +28,8 @@ class FramelessResizer;
 class SheetsWindow;
 
 class MainWindow;
-int runAudit(MainWindow* w);   // folio-gable --audit
-int runBench(MainWindow* w);   // folio-gable --bench
+int runAudit(MainWindow* w);   // bpss-model --audit
+int runBench(MainWindow* w);   // bpss-model --bench
 
 class MainWindow : public QMainWindow {
     Q_OBJECT

@@ -38,7 +38,7 @@ static QString when(const QDateTime& d) {
 }
 
 Backstage::Backstage(const BackstageHost& host, QWidget* parent) : QWidget(parent), host_(host) {
-    setObjectName("folioBackstage");
+    setObjectName("bpssBackstage");
     setAttribute(Qt::WA_StyledBackground);
     auto* h = new QHBoxLayout(this);
     h->setContentsMargins(0, 0, 0, 0);

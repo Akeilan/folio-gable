@@ -1,4 +1,4 @@
-// Folio Gable — Component Options and Component Attributes.
+// 3D Modeler — Component Options and Component Attributes.
 #include "ui/DynamicDialogs.h"
 #include "core/Dynamic.h"
 #include <QComboBox>

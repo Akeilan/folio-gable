@@ -1,4 +1,4 @@
-// Folio Gable — the suite chrome around the modeler: title bar with the Quick Access Toolbar
+// 3D Modeler — the suite chrome around the modeler: title bar with the Quick Access Toolbar
 // and command search, the ribbon (tabs, groups, KeyTips) and the File view.
 #include "ui/Backstage.h"
 #include "ui/Icons.h"
@@ -60,10 +60,10 @@ static QString iconFor(const QString& id) {
 static const std::map<QString, QString>& descriptions() {
     static const std::map<QString, QString> d = {
         {"new", "Start a new model."},
-        {"open", "Open a Folio Gable model, or a 3D model in another format."},
+        {"open", "Open a 3D Modeler model, or a 3D model in another format."},
         {"save", "Save this model."},
         {"saveas", "Save this model under a new name or in another folder."},
-        {"import", "Bring an OBJ, STL, COLLADA, DXF or Gable model into this one as a group."},
+        {"import", "Bring an OBJ, STL, COLLADA, DXF or 3D Modeler model into this one as a group."},
         {"export3d", "Save the model as STL, OBJ, COLLADA or DXF."},
         {"exportstl", "Save the model as an STL file for 3D printing."},
         {"exportobj", "Save the model as a Wavefront OBJ file with its materials."},
@@ -76,15 +76,15 @@ static const std::map<QString, QString>& descriptions() {
         {"interact", "Click dynamic components to make them act: open a door, change a finish."},
         {"componentoptions", "Change the options of the selected dynamic component: its size, finish and so on."},
         {"componentattributes", "Give a component behaviour: attributes and formulas that size, place, copy and animate its parts."},
-        {"extensions", "Not available: Folio Gable can't run SketchUp extensions."},
-        {"rubyconsole", "Not available: Folio Gable can't run Ruby scripts."},
+        {"extensions", "Not available: 3D Modeler can't run SketchUp extensions."},
+        {"rubyconsole", "Not available: 3D Modeler can't run Ruby scripts."},
         {"sendtolayout", "Drawing sheets: put scenes on paper with dimensions, labels and a title block; print them or save a PDF."},
         {"sendemail", "Send this model in a new email message, as an attachment."},
         {"sendpicture", "Send a picture of the view in a new email message."},
         {"solidinspector", "Show why the selected group isn't a solid (holes, stray edges, reversed faces) and fix it."},
         {"export2d", "Save the current view as a PNG or JPEG image at any size."},
         {"print", "Print the current view."},
-        {"quit", "Close Folio Gable."},
+        {"quit", "Close 3D Modeler."},
         {"undo", "Undo the last change."},
         {"redo", "Redo the change you just undid."},
         {"cut", "Remove the selection and put it on the clipboard."},
@@ -730,7 +730,7 @@ void MainWindow::buildRibbon() {
         RibbonTab* t = R->addTab("Help", "Y");
         RibbonGroup* g = t->group("Help");
         g->large(A("shortcuts"), "Keyboard Shortcuts", "shortcuts");
-        g->large(A("about"), "About Folio Gable", "about");
+        g->large(A("about"), "About 3D Modeler", "about");
         g = t->group("Extensions");
         g->column({A("extensions"), A("rubyconsole")});
     }

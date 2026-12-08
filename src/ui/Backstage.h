@@ -1,4 +1,4 @@
-// Folio Gable — the File view (Backstage), laid out like Folio Page's and Folio Sheet's:
+// 3D Modeler — the File view (Backstage), laid out like Word Processor's and Spreadsheet's:
 // Home, New, Open, Info, Save, Save As, Import, Print, Export, Close, Options.
 #pragma once
 #include <QPixmap>
@@ -28,7 +28,7 @@ struct BackstageHost {
     std::function<void(const QString&)> exportModel;
     std::function<void()> drawingSheets;            // G2-03
     std::function<void(const QString&)> sendEmail;   // "model" or "picture"
-    std::function<void(const QString&)> notAvailable;   // a SketchUp command Folio Gable leaves out
+    std::function<void(const QString&)> notAvailable;   // a SketchUp command 3D Modeler leaves out
     std::function<QString()> filePath;
     std::function<std::vector<std::pair<QString, QString>>()> properties;
     std::function<QPixmap(const QString&)> thumbnail;   // of a saved model, may be null

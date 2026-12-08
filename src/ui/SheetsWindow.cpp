@@ -461,7 +461,7 @@ void SheetCanvas::keyPressEvent(QKeyEvent* e) {
 
 SheetsWindow::SheetsWindow(Document* doc, Viewport* view, QWidget* parent) : QMainWindow(parent, Qt::Window), doc_(doc), view_(view) {
     setObjectName("sheetsWindow");
-    setWindowTitle("Drawing Sheets — Folio Gable");
+    setWindowTitle("Drawing Sheets — 3D Modeler");
     resize(1200, 800);
     buildUi();
     connect(doc_, &Document::changed, this, [this] { if (!inDrag_) refreshAll(); });
@@ -744,7 +744,7 @@ bool SheetsWindow::exportPdf(const QString& path, QString* err, bool vector) {
     auto& sheets = doc_->model.sheets;
     sheet();
     QPdfWriter pdf(path);
-    pdf.setCreator("Folio Gable");
+    pdf.setCreator("bpss-model");
     pdf.setTitle(sheets[0].title.project.isEmpty() ? QFileInfo(path).completeBaseName() : sheets[0].title.project);
     pdf.setResolution(300);
     auto layout = [&](const Sheet& s) {

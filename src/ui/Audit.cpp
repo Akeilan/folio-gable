@@ -1,4 +1,4 @@
-// Folio Gable — "click everything" audit (folio-gable --audit).
+// 3D Modeler — "click everything" audit (bpss-model --audit).
 // Drives the real window with synthesized mouse and keyboard events: draws and edits models
 // the way a person would, checks the resulting geometry, then runs every command, context
 // menu entry, ribbon button and File page under several selection states, validating the
@@ -772,7 +772,7 @@ private:
         begin("save, reopen, export");
         reset();
         box(2000, 1500, 1000);
-        QString dir = QDir::tempPath() + "/folio-gable-audit";
+        QString dir = QDir::tempPath() + "/bpss-model-audit";
         QDir().mkpath(dir);
         QString err;
         check(d->save(dir + "/a.gbl", &err), "save .gbl " + err);
@@ -814,7 +814,7 @@ private:
         reset();
         QImage img(200, 100, QImage::Format_RGB32);
         img.fill(Qt::red);
-        QString ip = QDir::tempPath() + "/folio-gable-audit-img.png";
+        QString ip = QDir::tempPath() + "/bpss-model-audit-img.png";
         img.save(ip);
         auto* it = static_cast<ImageTool*>(v->toolById("image"));
         QString err;
@@ -1522,7 +1522,7 @@ private:
         QApplication::sendEvent(wd, &e);
     }
     void sSheets() {
-        begin("drawing sheets (Send to LayOut)");
+        begin("drawing sheets");
         reset();
         box(2000, 1500, 1000);
         // two scenes: a top view in parallel projection, and the 3D view
@@ -1706,7 +1706,7 @@ private:
         QDir().mkpath(dir);
         QString log = dir + "/log";
         QFile::remove(log);
-        QFile sc(dir + "/folio-post");
+        QFile sc(dir + "/bpss-post");
         if (sc.open(QIODevice::WriteOnly)) sc.write(QString("#!/bin/sh\necho \"$@\" >> %1\n").arg(log).toUtf8());
         sc.close();
         sc.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
@@ -1719,7 +1719,7 @@ private:
         auto lines = [&] { QFile l(log); return l.open(QIODevice::ReadOnly) ? QString::fromUtf8(l.readAll()).split('\n', Qt::SkipEmptyParts) : QStringList(); };
         while (lines().size() < 2 && t.elapsed() < 5000) settle(50);
         QStringList ls = lines();
-        check(ls.size() == 2 && ls[0] == "--attach " + model && ls[1] == "--attach " + pic, "Folio Post opens a message with the file attached: " + ls.join(" | "));
+        check(ls.size() == 2 && ls[0] == "--attach " + model && ls[1] == "--attach " + pic, "the old mail app (Post) opens a message with the file attached: " + ls.join(" | "));
         Document d2;
         QString e2;
         check(!model.isEmpty() && d2.load(model, &e2) && d2.model.root.aliveCount(EntKind::Face) == 6, "the attachment is the model");
@@ -1967,18 +1967,18 @@ private:
         QFontInfo fi(f);
         say(QString("   chrome font: %1 %2 pt, line %3 px").arg(fi.family()).arg(f.pointSizeF()).arg(fm.height()));
         check(fm.height() <= 15, QString("a line of 9 pt chrome text is at most 15 px (%1 px, %2)").arg(fm.height()).arg(fi.family()));
-        QWidget* body = w->findChild<QWidget*>("folioRibbonBody");
+        QWidget* body = w->findChild<QWidget*>("bpssRibbonBody");
         check(body && body->height() <= 110, QString("the ribbon keeps its height (%1 px)").arg(body ? body->height() : -1));
     }
 
     void sDesktopTheme() {
         QString mode = qEnvironmentVariable("GABLE_DESKTOP_THEME");
-        begin("desktop theme " + mode + (theme::isDark() ? " (Gable dark)" : " (Gable light)"));
+        begin("desktop theme " + mode + (theme::isDark() ? " (3D Modeler dark)" : " (3D Modeler light)"));
         reset();
         box(1500, 1000, 800);
         QPalette pal = qApp->palette();
         check(pal.color(QPalette::Window) != QColor(0x13, 0xd6, 0xc2) && pal.color(QPalette::Text) != QColor(0xff, 0x2f, 0xd0),
-              "Gable's palette is its own");
+              "the app's palette is its own");
         int looked = 0;
         themeProblems(w, "the window");
         ++looked;
@@ -2010,7 +2010,7 @@ private:
                               QPalette::ButtonText, QPalette::Highlight, QPalette::HighlightedText, QPalette::ToolTipBase,
                               QPalette::ToolTipText, QPalette::PlaceholderText, QPalette::Light, QPalette::Mid, QPalette::Dark})
                 if (ap.color(QPalette::Inactive, role) != ap.color(QPalette::Active, role)) differ << QString::number(role);
-            check(differ.isEmpty(), "inactive windows keep Gable's colours (roles " + differ.join(",") + ")");
+            check(differ.isEmpty(), "inactive windows keep the app's colours (roles " + differ.join(",") + ")");
         }
         for (const char* id : {"preferences", "modelinfo", "export2d", "shortcuts", "componentattributes"}) {
             act(id);
@@ -2105,7 +2105,7 @@ private:
         bool was = theme::isDark();
         theme::setDark(false);
         settle(50);
-        QWidget* body = w->findChild<QWidget*>("folioRibbonBody");
+        QWidget* body = w->findChild<QWidget*>("bpssRibbonBody");
         QWidget* sb = w->statusBar();
         check(body && lum(sample(body, 0.995, 0.5)) > 200, "light: the ribbon is light");
         QRgb viewLight = sample(v, 0.02, 0.98);
@@ -2136,11 +2136,11 @@ private:
         check(lum(sample(body, 0.995, 0.5)) > 200 && btn && btn->icon().pixmap(32).toImage() == iconLight, "and back to light");
 
         // what the desktop says
-        qputenv("FOLIO_THEME", "dark");
-        check(theme::systemPrefersDark(), "FOLIO_THEME=dark is read as dark");
-        qputenv("FOLIO_THEME", "light");
-        check(!theme::systemPrefersDark(), "FOLIO_THEME=light is read as light");
-        qunsetenv("FOLIO_THEME");
+        qputenv("BPSS_THEME", "dark");
+        check(theme::systemPrefersDark(), "BPSS_THEME=dark is read as dark");
+        qputenv("BPSS_THEME", "light");
+        check(!theme::systemPrefersDark(), "BPSS_THEME=light is read as light");
+        qunsetenv("BPSS_THEME");
         QObject* fol = nullptr;
         for (QObject* o : qApp->children()) if (QString(o->metaObject()->className()).endsWith("Follower")) fol = o;
 #ifdef GABLE_HAVE_DBUS
@@ -2622,7 +2622,7 @@ int Auditor::run() {
         // File › Send in email starts the mail app: during the audit a stand-in that only notes the call
         QString fake = QDir::tempPath() + "/gable-audit-bin";
         QDir().mkpath(fake);
-        for (const char* app : {"folio-post", "xdg-email"}) {
+        for (const char* app : {"bpss-post", "xdg-email"}) {
             QFile sc(fake + "/" + app);
             if (sc.open(QIODevice::WriteOnly)) sc.write(QString("#!/bin/sh\necho \"$0 $@\" >> %1/calls\n").arg(fake).toUtf8());
             sc.close();

@@ -1,5 +1,5 @@
 #pragma once
-// Folio Gable — drawing sheets (G2-03): scenes placed on paper with dimensions, labels and a
+// 3D Modeler — drawing sheets (G2-03): scenes placed on paper with dimensions, labels and a
 // title block, printed or saved as PDF. What SketchUp users get from Send to LayOut, kept in the
 // model file. Everything on a sheet is in millimetres of paper, origin at the top left.
 #include <QJsonArray>

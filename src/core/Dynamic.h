@@ -1,4 +1,4 @@
-// Folio Gable — dynamic components: attribute formulas, redraw, and onClick behaviour.
+// 3D Modeler — dynamic components: attribute formulas, redraw, and onClick behaviour.
 #pragma once
 #include "core/Model.h"
 #include <QStringList>

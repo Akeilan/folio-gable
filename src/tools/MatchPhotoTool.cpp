@@ -1,4 +1,4 @@
-// Folio Gable — Match Photo.
+// 3D Modeler — Match Photo.
 #include "tools/Tools.h"
 #include "view/Viewport.h"
 #include <QImage>
