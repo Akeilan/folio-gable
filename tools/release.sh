@@ -39,9 +39,10 @@ for m in /srv/jammy /srv/nolo /srv/noble; do
     printf '[General]\\nautosaveMinutes=7\\n' > \$H/.config/Folio/'Folio Gable.conf'
     echo m > \$H/.local/share/Folio/'Folio Gable'/materials/brick.mat
     printf '[Default Applications]\\napplication/x-gable-model=folio-gable.desktop\\n' > \$H/.config/mimeapps.list
-    HOME=\$H XDG_CONFIG_HOME=\$H/.config XDG_DATA_HOME=\$H/.local/share QT_QPA_PLATFORM=offscreen timeout 20 bpss-model >/dev/null 2>&1
+    HOME=\$H XDG_CONFIG_HOME=\$H/.config XDG_DATA_HOME=\$H/.local/share DISPLAY=:96 timeout 15 bpss-model >/dev/null 2>&1   # on the X display: Qt's offscreen platform crashes on 24.04 without GL (as 2.10 did)
     grep -q autosaveMinutes=7 \$H/.config/bpss/bpss-model.conf && [ -f \$H/.local/share/bpss/bpss-model/materials/brick.mat ] && echo 'settings and materials carried over: ok' || echo 'FAIL settings or materials not carried over'
-    grep -q 'application/x-bpss-model=org.bpss.Model.desktop;' \$H/.config/mimeapps.list && echo 'file-type default moved: ok' || echo \"FAIL file-type default: \$(cat \$H/.config/mimeapps.list)\""
+    grep -q 'application/x-bpss-model=org.bpss.Model.desktop;' \$H/.config/mimeapps.list && echo 'file-type default moved: ok' || echo \"FAIL file-type default: \$(cat \$H/.config/mimeapps.list)\"
+    update-desktop-database /usr/share/applications 2>/dev/null; grep -q 'application/x-bpss-model=org.bpss.Model.desktop' /usr/share/applications/mimeinfo.cache && echo 'MIME handler registered: ok' || echo 'FAIL no MIME handler'"
   # the full click-everything walk runs on the source build above; the installed package gets every scenario
   run_audit $m /usr/bin/bpss-model BPSS_THEME=light AUDIT_QUICK=1
   run_audit $m /usr/bin/bpss-model GABLE_DESKTOP_THEME=colour BPSS_THEME=light AUDIT_ONLY=desktoptheme
